@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diplomado UI/UX — Entrega Final | Method IDC</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acid: #C8F000;
+    --magenta: #E8007D;
+    --navy: #2D3464;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --dark4: #222222;
+    --border: rgba(255,255,255,0.07);
+    --text: #F5F5F5;
+    --text-muted: rgba(245,245,245,0.45);
+    --text-mid: rgba(245,245,245,0.72);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 36px;
+    border-bottom: 1px solid var(--border);
+    background: var(--dark2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-m {
+    width: 32px;
+    height: 32px;
+    background: var(--magenta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .logo-text span {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 12px;
+    display: block;
+    margin-top: 1px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    gap: 6px;
+  }
+
+  nav a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--dark3);
+  }
+
+  nav a.active {
+    color: var(--acid);
+    border-color: rgba(200,240,0,0.2);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(200,240,0,0.08);
+    border: 1px solid rgba(200,240,0,0.2);
+    color: var(--acid);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acid);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 56px 36px 40px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--magenta);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title .accent {
+    color: var(--acid);
+  }
+
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--text-mid);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 22px;
+    min-width: 160px;
+    text-align: right;
+  }
+
+  .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    line-height: 1;
+    color: var(--acid);
+  }
+
+  .stat-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── MAIN GRID ─── */
+  .main {
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar-section {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0 12px;
+    margin: 12px 0 4px;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 13px;
+  }
+
+  .sidebar-item:hover {
+    background: var(--dark3);
+    color: var(--text);
+  }
+
+  .sidebar-item.active {
+    background: var(--dark3);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .sidebar-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .icon-1 { background: rgba(45,52,100,0.6); color: #7B8FE8; }
+  .icon-2 { background: rgba(232,0,125,0.12); color: var(--magenta); }
+  .icon-3 { background: rgba(200,240,0,0.1); color: var(--acid); }
+  .icon-4 { background: rgba(255,140,50,0.1); color: #FF8C32; }
+
+  .sidebar-num {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ─── MODULE CARD ─── */
+  .module-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .module-card:hover {
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .module-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    background: var(--dark4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .module-title-group {
+    flex: 1;
+  }
+
+  .module-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 4px;
+  }
+
+  .module-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .module-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tag-complete { background: rgba(200,240,0,0.1); color: var(--acid); border: 1px solid rgba(200,240,0,0.2); }
+  .tag-brand { background: rgba(232,0,125,0.1); color: var(--magenta); border: 1px solid rgba(232,0,125,0.2); }
+  .tag-web { background: rgba(45,52,100,0.5); color: #7B8FE8; border: 1px solid rgba(123,143,232,0.2); }
+  .tag-app { background: rgba(255,140,50,0.1); color: #FF8C32; border: 1px solid rgba(255,140,50,0.2); }
+
+  .module-body {
+    padding: 24px 26px;
+  }
+
+  .module-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    max-width: 680px;
+  }
+
+  /* ─── DELIVERABLES GRID ─── */
+  .deliverables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .deliverable {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.18s, background 0.18s;
+  }
+
+  .deliverable:hover {
+    border-color: rgba(255,255,255,0.14);
+    background: var(--dark4);
+  }
+
+  .deliverable-icon {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+
+  .deliverable-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .deliverable-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ─── CTA LINKS ─── */
+  .cta-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--acid);
+    color: #000;
+  }
+
+  .btn-primary:hover {
+    background: #d4ff00;
+    transform: translateY(-1px);
+  }
+
+  .btn-magenta {
+    background: var(--magenta);
+    color: #fff;
+  }
+
+  .btn-magenta:hover {
+    background: #ff0090;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-mid);
+    border-color: var(--border);
+  }
+
+  .btn-outline:hover {
+    background: var(--dark3);
+    color: var(--text);
+    border-color: rgba(255,255,255,0.14);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: #c4caff;
+    border-color: rgba(123,143,232,0.2);
+  }
+
+  .btn-navy:hover {
+    background: #363e7a;
+    color: #fff;
+  }
+
+  .btn-orange {
+    background: rgba(255,140,50,0.15);
+    color: #FF8C32;
+    border-color: rgba(255,140,50,0.25);
+  }
+
+  .btn-orange:hover {
+    background: rgba(255,140,50,0.25);
+  }
+
+  /* ─── TIMELINE BAR ─── */
+  .timeline-bar {
+    margin: 0 0 20px;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .tl-phase {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .tl-phase:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 30px;
+    background: var(--border);
+  }
+
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .tl-dot.done { background: var(--acid); }
+
+  .tl-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-align: center;
+  }
+
+  .tl-months {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* ─── BREAKDOWN GRID ─── */
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .bk-item {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .bk-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 6px;
+  }
+
+  .bk-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+
+  /* ─── PROGRESS ─── */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-mid);
+    width: 180px;
+    flex-shrink: 0;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: var(--dark4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--acid);
+  }
+
+  .progress-fill.magenta { background: var(--magenta); }
+  .progress-fill.navy { background: #7B8FE8; }
+  .progress-fill.orange { background: #FF8C32; }
+
+  .progress-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    width: 36px;
+    text-align: right;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    margin-top: 40px;
+    padding: 24px 36px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .footer-left strong {
+    color: var(--text-mid);
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .method-wordmark {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .method-wordmark span { color: var(--acid); }
+
+  /* ─── COLOR ACCENTS ─── */
+  .c1 { color: #7B8FE8; }
+  .c2 { color: var(--magenta); }
+  .c3 { color: var(--acid); }
+  .c4 { color: #FF8C32; }
+
+  /* ─── SECTION LABEL STRIP ─── */
+  .strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .strip-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .strip-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  /* ─── ANNOTATION ─── */
+  .annotation {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--dark4);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    margin-top: 12px;
+  }
+
+  .annotation .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--acid);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo-group">
+    <div class="logo-m">M</div>
+    <div class="logo-text">
+      Method IDC
+      <span>Programa de Extensiones</span>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#" class="active">Dashboard</a>
+    <a href="#">Proceso</a>
+    <a href="#">Recursos</a>
+    <a href="#">Equipo</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="badge-live">Entrega Final</div>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div>
+    <div class="hero-label">Diplomado UI/UX Design — 2025</div>
+    <h1 class="hero-title">
+      Documentación<br>
+      del <span class="accent">{proceso}</span>
+    </h1>
+    <p class="hero-sub">
+      Registro completo de los 4 meses del diplomado: desde la investigación y modelo de negocio hasta el despliegue del MVP en producción.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Duración</span>
+        <span class="meta-value">4 Meses</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Módulos</span>
+        <span class="meta-value">4 Entregas</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Metodología</span>
+        <span class="meta-value">Learning by Doing</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Estado</span>
+        <span class="meta-value" style="color:var(--acid)">Completado ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-desc">Módulos entregados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--magenta)">100%</div>
+      <div class="stat-desc">Proceso documentado</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MAIN ─── -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">Módulos</div>
+
+    <a href="#mod1" class="sidebar-item active">
+      <div class="sidebar-icon icon-1">🔍</div>
+      Investigación
+      <span class="sidebar-num">01</span>
+    </a>
+
+    <a href="#mod2" class="sidebar-item">
+      <div class="sidebar-icon icon-2">✦</div>
+      Identidad de Marca
+      <span class="sidebar-num">02</span>
+    </a>
+
+    <a href="#mod3" class="sidebar-item">
+      <div class="sidebar-icon icon-3">⬡</div>
+      Web
+      <span class="sidebar-num">03</span>
+    </a>
+
+    <a href="#mod4" class="sidebar-item">
+      <div class="sidebar-icon icon-4">◈</div>
+      App MVP
+      <span class="sidebar-num">04</span>
+    </a>
+
+    <div class="sidebar-section" style="margin-top:20px;">Progreso General</div>
+
+    <div style="padding: 0 12px 8px;">
+      <div class="progress-row">
+        <span class="progress-label">Investigación</span>
+        <div class="progress-bar-bg"><div class="progress-fill" style="width:100%"></div></div>
+        <span class="progress-pct">100%</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">Identidad</span>
+        <div class="progress-bar-bg"><div class="progress-fill magenta" style="width:100%"></div></div>
+        <span class="progress-pct">100%</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">Web</span>
+        <div class="progress-bar-bg"><div class="progress-fill navy" style="width:100%"></div></div>
+        <span class="progress-pct">100%</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">App MVP</span>
+        <div class="progress-bar-bg"><div class="progress-fill orange" style="width:100%"></div></div>
+        <span class="progress-pct">100%</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- TIMELINE -->
+    <div class="timeline-bar">
+      <div class="tl-phase">
+        <div class="tl-dot done"></div>
+        <div class="tl-name">Investigación</div>
+        <div class="tl-months">Mes 1</div>
+      </div>
+      <div class="tl-phase">
+        <div class="tl-dot done"></div>
+        <div class="tl-name">Marca</div>
+        <div class="tl-months">Mes 2</div>
+      </div>
+      <div class="tl-phase">
+        <div class="tl-dot done"></div>
+        <div class="tl-name">Web</div>
+        <div class="tl-months">Mes 3</div>
+      </div>
+      <div class="tl-phase">
+        <div class="tl-dot done"></div>
+        <div class="tl-name">App MVP</div>
+        <div class="tl-months">Mes 4</div>
+      </div>
+      <div class="tl-phase">
+        <div class="tl-dot done"></div>
+        <div class="tl-name" style="color:var(--acid)">Presentación</div>
+        <div class="tl-months" style="color:var(--acid)">Entrega final</div>
+      </div>
+    </div>
+
+    <!-- ─── MODULE 01 ─── -->
+    <div class="module-card" id="mod1">
+      <div class="module-header">
+        <span class="module-num">01</span>
+        <div class="module-title-group">
+          <div class="module-label c1">Investigación & Estrategia</div>
+          <div class="module-title">Investigación · Modelo de Negocio · Lean Canvas</div>
+        </div>
+        <span class="module-tag tag-complete">Completado</span>
+      </div>
+      <div class="module-body">
+        <p class="module-desc">
+          Proceso de investigación primaria y secundaria, definición del problema, validación de hipótesis de negocio y construcción del Lean Canvas. Incluye benchmarking competitivo, entrevistas con usuarios y síntesis estratégica en presentación ejecutiva.
+        </p>
+
+        <div class="breakdown">
+          <div class="bk-item">
+            <div class="bk-label">Herramienta</div>
+            <div class="bk-value">Lean Canvas</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Entregable</div>
+            <div class="bk-value">Deck PDF</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Fase</div>
+            <div class="bk-value">Mes 1</div>
+          </div>
+        </div>
+
+        <div class="deliverables">
+          <div class="deliverable">
+            <div class="deliverable-icon">📄</div>
+            <div class="deliverable-name">Research Deck</div>
+            <div class="deliverable-type">Presentación completa</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">🗂</div>
+            <div class="deliverable-name">Lean Canvas</div>
+            <div class="deliverable-type">Modelo de negocio</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">👥</div>
+            <div class="deliverable-name">User Research</div>
+            <div class="deliverable-type">Entrevistas + síntesis</div>
+          </div>
+        </div>
+
+        <div class="cta-links">
+          <a href="#" class="cta-btn btn-primary">↓ Descargar PDF</a>
+          <a href="#" class="cta-btn btn-outline">↗ Ver presentación online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MODULE 02 ─── -->
+    <div class="module-card" id="mod2">
+      <div class="module-header">
+        <span class="module-num">02</span>
+        <div class="module-title-group">
+          <div class="module-label c2">Identidad de Marca</div>
+          <div class="module-title">Identidad Verbal · Visual · Proceso Creativo</div>
+        </div>
+        <span class="module-tag tag-brand">Marca</span>
+      </div>
+      <div class="module-body">
+        <p class="module-desc">
+          Construcción completa del sistema de marca: naming, tono de voz, posicionamiento, logotipo, paleta de colores, tipografías, elementos gráficos y aplicaciones. Incluye el proceso creativo documentado desde los primeros bocetos hasta el sistema final.
+        </p>
+
+        <div class="breakdown">
+          <div class="bk-item">
+            <div class="bk-label">Software</div>
+            <div class="bk-value">Adobe Illustrator</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Entregables</div>
+            <div class="bk-value">Brand Press + .AI</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Fase</div>
+            <div class="bk-value">Mes 2</div>
+          </div>
+        </div>
+
+        <div class="deliverables">
+          <div class="deliverable">
+            <div class="deliverable-icon">✦</div>
+            <div class="deliverable-name">Identidad Verbal</div>
+            <div class="deliverable-type">Naming + tono + voz</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">🎨</div>
+            <div class="deliverable-name">Sistema Visual</div>
+            <div class="deliverable-type">Logo + color + tipo</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">📸</div>
+            <div class="deliverable-name">Brand Press</div>
+            <div class="deliverable-type">Aplicaciones finales</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">🗃</div>
+            <div class="deliverable-name">Proceso Creativo</div>
+            <div class="deliverable-type">Exploración completa</div>
+          </div>
+        </div>
+
+        <div class="cta-links">
+          <a href="#" class="cta-btn btn-magenta">↓ Descargar archivo .AI</a>
+          <a href="#" class="cta-btn btn-outline">↗ Ver Brand Press</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MODULE 03 ─── -->
+    <div class="module-card" id="mod3">
+      <div class="module-header">
+        <span class="module-num">03</span>
+        <div class="module-title-group">
+          <div class="module-label c1">Diseño Web</div>
+          <div class="module-title">Proceso de diseño · Prototipo · Figma</div>
+        </div>
+        <span class="module-tag tag-web">Web</span>
+      </div>
+      <div class="module-body">
+        <p class="module-desc">
+          Todo el proceso de construcción del sitio web: arquitectura de información, wireframes, sistema de diseño en Figma, prototipo interactivo de alta fidelidad y documentación de decisiones de UX. Flujos completos y especificaciones para desarrollo.
+        </p>
+
+        <div class="breakdown">
+          <div class="bk-item">
+            <div class="bk-label">Software</div>
+            <div class="bk-value">Figma</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Entregable</div>
+            <div class="bk-value">Prototipo interactivo</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Fase</div>
+            <div class="bk-value">Mes 3</div>
+          </div>
+        </div>
+
+        <div class="deliverables">
+          <div class="deliverable">
+            <div class="deliverable-icon">🗺</div>
+            <div class="deliverable-name">Arquitectura IA</div>
+            <div class="deliverable-type">Sitemap + flujos</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">⬡</div>
+            <div class="deliverable-name">Design System</div>
+            <div class="deliverable-type">Componentes Figma</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">🖥</div>
+            <div class="deliverable-name">Prototipo Hi-Fi</div>
+            <div class="deliverable-type">Alta fidelidad</div>
+          </div>
+        </div>
+
+        <div class="cta-links">
+          <a href="#" class="cta-btn btn-navy">↗ Abrir en Figma</a>
+          <a href="#" class="cta-btn btn-outline">↓ Exportar assets</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MODULE 04 ─── -->
+    <div class="module-card" id="mod4">
+      <div class="module-header">
+        <span class="module-num">04</span>
+        <div class="module-title-group">
+          <div class="module-label c4">App MVP</div>
+          <div class="module-title">MVP en Cloud · Flujo Principal · Deploy en Vercel</div>
+        </div>
+        <span class="module-tag tag-app">Live</span>
+      </div>
+      <div class="module-body">
+        <p class="module-desc">
+          Producto mínimo viable funcional desplegado en producción. Incluye el flujo principal de usuario, arquitectura frontend y el link a la aplicación activa en Vercel. El MVP demuestra la viabilidad técnica del concepto validado durante los meses anteriores.
+        </p>
+
+        <div class="breakdown">
+          <div class="bk-item">
+            <div class="bk-label">Deploy</div>
+            <div class="bk-value">Vercel</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Tipo</div>
+            <div class="bk-value">MVP funcional</div>
+          </div>
+          <div class="bk-item">
+            <div class="bk-label">Fase</div>
+            <div class="bk-value">Mes 4</div>
+          </div>
+        </div>
+
+        <div class="deliverables">
+          <div class="deliverable">
+            <div class="deliverable-icon">◈</div>
+            <div class="deliverable-name">App en Vercel</div>
+            <div class="deliverable-type">Deploy en producción</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">🔀</div>
+            <div class="deliverable-name">Flujo Principal</div>
+            <div class="deliverable-type">User flow completo</div>
+          </div>
+          <div class="deliverable">
+            <div class="deliverable-icon">☁️</div>
+            <div class="deliverable-name">Cloud Config</div>
+            <div class="deliverable-type">Infraestructura</div>
+          </div>
+        </div>
+
+        <div class="cta-links">
+          <a href="#" class="cta-btn btn-orange">↗ Abrir App en Vercel</a>
+          <a href="#" class="cta-btn btn-outline">↗ Ver repositorio</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-left">
+    <strong>Method IDC</strong> — Programa de Extensiones · Instituto de Diseño de Caracas<br>
+    <span style="font-size:11px;">Diplomado UI/UX Design · Entrega Final 2025 · @method.idc · www.methodisegno.com</span>
+  </div>
+  <div class="footer-right">
+    <div class="method-wordmark"><span>METHOD</span> IDC ®</div>
+  </div>
+</footer>
+
+</body>
+</html>
